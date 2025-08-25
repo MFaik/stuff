@@ -101,6 +101,7 @@ window.draw = function() {
 
         if(show_help) draw_replay_help();
     }
+    fill(255);
     frame = frame*.8+frameRate()*.2;
     let frame_txt = floor(frame)+"";
     text(frame_txt, width-textWidth(frame_txt), height-textSize());
@@ -116,10 +117,12 @@ let draw_game = (game) => {
 
     let c = game.get_current_camera();
 
-    if(keyIsDown(RIGHT_ARROW)) c.x += c.scale*deltaTime;
-    if(keyIsDown(LEFT_ARROW)) c.x -= c.scale*deltaTime;
-    if(keyIsDown(DOWN_ARROW)) c.y += c.scale*deltaTime;
-    if(keyIsDown(UP_ARROW)) c.y -= c.scale*deltaTime;
+    if(input.elt != document.activeElement) {
+        if(keyIsDown(RIGHT_ARROW)) c.x += c.scale*deltaTime;
+        if(keyIsDown(LEFT_ARROW)) c.x -= c.scale*deltaTime;
+        if(keyIsDown(DOWN_ARROW)) c.y += c.scale*deltaTime;
+        if(keyIsDown(UP_ARROW)) c.y -= c.scale*deltaTime;
+    }
 
     push();
     translate(-c.x, -c.y)
