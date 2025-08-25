@@ -28,7 +28,7 @@ let can_record = params.has('record');
 /** @ts-ignore */
 window.setup = function() {
     let cnv = createCanvas(windowWidth, windowHeight);
-    cnv.drop(handleFile);
+    cnv.drop(file_callback);
     noStroke();
 
     game = create_game();
@@ -43,19 +43,33 @@ window.setup = function() {
     input.input(() => {
         game.set_current_box_name(input.value());
     })
+
+    if(params.has('example')) {
+        let file_name = "/examples/"+params.get('example')+".json";
+        //TODO further testing required to see if we need "cache:no-store"
+        //for now on python http.server, 
+        //firefox is refusing to fetch the file even when I force reload with ctrl+F5
+        let req = new Request(file_name, {cache: 'no-store'})
+        loadJSON(req, import_object, () => console.error("example not found: " + file_name));
+    }
 }
 
 //TODO fix type bugs
-let handleFile = (file) => {
+let file_callback = (file) => {
     if (file.type === "application" && file.subtype === "json") {
-        let json = file.data;
-        if("end_state" in json) {
-            replayer = create_replayer(json);
-            is_replaying = true;
-            input.hide();
-        } else if("box" in json) {
-            game.import_game_state({box: json.box, undo_stack: []});
-        }
+        import_object(file.data);
+    }
+}
+
+//TODO fix type bugs
+/** @param {Object} obj */
+let import_object = (obj) => {
+    if("start_state" in obj && "records" in obj && "end_state" in obj) {
+        replayer = create_replayer(obj);
+        is_replaying = true;
+        input.hide();
+    } else if("box" in obj) {
+        game.import_game_state({box: obj.box, undo_stack: []});
     }
 }
 
