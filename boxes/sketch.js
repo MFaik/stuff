@@ -45,7 +45,7 @@ window.setup = function() {
     })
 
     if(params.has('example')) {
-        let file_name = "/examples/"+params.get('example')+".json";
+        let file_name = "./examples/"+params.get('example')+".json";
         //TODO further testing required to see if we need "cache:no-store"
         //for now on python http.server, 
         //firefox is refusing to fetch the file even when I force reload with ctrl+F5
@@ -235,6 +235,7 @@ const game_help_texts = [
     ['z', 'undo'],
     ['enter a name at the top', 'for the box you are in'],
     ['c', 'save game to a file'],
+    ['o', 'open examples page'],
 ];
 if(can_record)
     game_help_texts.push(['r', 'record the game']);
@@ -249,6 +250,7 @@ const replay_help_texts = [
     ['scroll wheel', 'scale the camera'],
     ['s', 'step the replay'],
     ['escape', 'exit replay'],
+    ['o', 'open examples page'],
 ];
 let draw_replay_help = () => {
     draw_help(replay_help_texts);
@@ -336,8 +338,13 @@ window.addEventListener('keydown', (e) => {
             input.elt.blur();
         return;
     }
+    if(e.key == 'o') {
+        window.open(new URL('./examples', location.href), '_blank', 'noopener,noreferrer');
+        return;
+    }
     if(e.key == 'h') {
         show_help = !show_help;
+        return;
     }
     if(is_replaying) {
         if(e.key == 's') {
