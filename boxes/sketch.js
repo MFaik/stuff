@@ -81,6 +81,7 @@ let stop_replaying = () => {
     }
 }
 
+let frame = 0;
 /** @ts-ignore */
 window.draw = function() {
     if(!is_replaying) {
@@ -100,6 +101,9 @@ window.draw = function() {
 
         if(show_help) draw_replay_help();
     }
+    frame = frame*.8+frameRate()*.2;
+    let frame_txt = floor(frame)+"";
+    text(frame_txt, width-textWidth(frame_txt), height-textSize());
 }
 
 /** @param {game} game */
@@ -208,7 +212,7 @@ let draw_box_text = (box) => {
     textSize(box_text_size);
     let x = box.x*tile_size+tile_size/2-textWidth(box.name)/2;
     let y = box.y*tile_size-box_text_size;
-    fill(255, 200);
+    fill(255, 230);
     rect(x-5, y-3-box_text_size, textWidth(box.name)+10, box_text_size+10);
     fill(0);
     text(box.name, x, y);
@@ -261,15 +265,14 @@ let draw_help = (help_texts) => {
 
     let x_offset = 0;
     let y_offset = height-total_text_height-30;
-    fill(255, 50);
+    fill(200, 255, 255, 200);
     rect(x_offset, y_offset, max_button_width+max_help_width+textWidth(splitter)+30, total_text_height+20);
-    fill(200, 200, 200);
+    fill(0);
     for(let i = 0;i < help_texts.length;i++) {
         let curr_help = help_texts[i];
         text(curr_help[0], x_offset+10, y_offset+(i+1)*help_text_size+10);
         text(splitter + curr_help[1], 
              x_offset+10+max_button_width, y_offset+(i+1)*help_text_size+10);
-
     }
 }
 
