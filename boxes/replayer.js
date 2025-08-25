@@ -41,6 +41,10 @@ let create_replayer = (game_record) => {
         }
         return true;
     }
+    while(current_step < game_record.records.length && 
+        game_record.records[current_step].type == record_type.PUSH_CAMERA) {
+        step();
+    }
 
     let is_accurate = () => {
         if(current_step < game_record.records.length)
@@ -49,6 +53,7 @@ let create_replayer = (game_record) => {
         return is_box_equivalent(game_state.box, game_record.end_state.box) 
                && JSON.stringify(game_record.end_state.undo_stack) == JSON.stringify(game_state.undo_stack);
     }
+
 
     return { step, is_accurate, game };
 }
