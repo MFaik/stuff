@@ -1,0 +1,13 @@
+html, body {
+    margin: 0;
+    padding: 0;
+
+    background: black;
+    color: aliceblue;
+
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+}
