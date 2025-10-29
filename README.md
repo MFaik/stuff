@@ -14,6 +14,7 @@
 [HexagonPaint](HexagonPaint)<br>
 [Sand](CellularAutomata/Sand) <br>
 [SpiralVines](SpiralVines) <br>
+[Charge](Simulation/Charge) <br>
 [Balls](Simulation/Balls) <br>
 [BallFollow](Simulation/BallFollowGame)  <br>
 # 
