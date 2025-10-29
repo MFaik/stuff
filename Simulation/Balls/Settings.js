@@ -7,6 +7,8 @@ var GET = {
     iterCnt: 1000,
     minSize: 10,
     maxSize: 20,
+    minSpeed: 50,
+    maxSpeed: 100,
     alg: 3
 };
 {
