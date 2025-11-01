@@ -62,7 +62,7 @@ function draw_tick() {
     let remove_cnt = 0;
     for(let i = 0;i < balls.length-remove_cnt;i++) {
         let e = get_e(balls[i].x, balls[i].y);
-        if(e[0]*e[0] + e[1]*e[1] <= 1) {
+        if(e[0]*e[0] + e[1]*e[1] <= 0.01) {
             balls[i] = balls[balls.length-remove_cnt-1];
             i--;
             remove_cnt++;
