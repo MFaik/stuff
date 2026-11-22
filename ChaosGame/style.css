@@ -67,15 +67,21 @@ body {
   align-items: center;
   padding: 0.5rem 1rem;
 }
-.controls input[type="range"] {
-  width: 6rem;
-}
+
 .controls label {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
+.controls label:has(input[type="range"]) {
+  flex: 1 1 auto;
+}
+
+.controls input[type="range"] {
+  flex: 1;
+  min-width: 4rem;
+}
 #ratio-val {
   min-width: 2.5ch;
   font-variant-numeric: tabular-nums;
