@@ -57,7 +57,11 @@ function draw() {
     let vertex = vertices[floor(random(0, vertices.length))];
     current_point.x = current_point.x*(1-ratio)+vertex.x*ratio;
     current_point.y = current_point.y*(1-ratio)+vertex.y*ratio;
-    circle((current_point.x+0.5)*width, (current_point.y+0.5)*height, 2);
+    if(width > height) {
+      circle((current_point.x+0.5)*height+(width-height)/2, (current_point.y+0.5)*height, 2);
+    } else {
+      circle((current_point.x+0.5)*width, (current_point.y+0.5)*width+(height-width)/2, 2);
+    }
   }
 }
 
