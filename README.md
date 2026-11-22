@@ -9,7 +9,7 @@
 [Diagrams](Diagrams) <br>
 [Competiton](Competiton) <br>
 [Exile](Exile)<br>
-[SierpinskiTriangle](SierpinskiTriangle)<br>
+[ChaosGame](ChaosGame)<br>
 [SkewedMirror](SkewedMirror)<br>
 [HexagonPaint](HexagonPaint)<br>
 [Sand](CellularAutomata/Sand) <br>
