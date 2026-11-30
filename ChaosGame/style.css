@@ -1,7 +1,14 @@
 * {
   box-sizing: border-box;
 }
-
+html, body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+}
 body {
   background: rgb(20, 20, 40);
   color: rgb(255, 255, 255);
@@ -10,12 +17,53 @@ body {
   font-family: system-ui, sans-serif;
 }
 
+a {
+  color: rgb(255, 255, 255);
+}
+
+.image_parent {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+}
+.image_parent figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 15lh;
+  margin: 0;
+}
+.image_parent figcaption {
+  margin-top: 0.2rem;
+  text-align: center;
+  font-size: 0.85em;
+  opacity: 0.8;
+  margin: 0;
+}
+.challenge {
+  max-height: 100%;
+}
+
 .layout {
   display: flex;
   flex-direction: row;
-  height: 100dvh;
-  width: 100dvw;
+  height: 100%;
+  width: 100%;
 }
+
 @media (orientation: portrait) {
   .layout {
     flex-direction: column;
@@ -38,26 +86,6 @@ body {
 .interactive {
   display: flex;
   flex-direction: column;
-}
-
-#toggle-btn {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  border: none;
-  border-inline: 1px solid #ccc;
-  background: #f4f4f4;
-  cursor: pointer;
-}
-
-#toggle-btn span {
-  display: inline-block;
-  transition: transform 0.15s ease;
-}
-
-#toggle-btn[aria-expanded="false"] span {
-  transform: rotate(180deg);
 }
 
 .controls {
@@ -96,4 +124,43 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+button,
+input[type="number"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgb(255, 255, 255);
+  border: 0px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0px;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+button:active {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+input[type="number"] {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#vertices {
+  width: 6ch;
+}
+
+input[type="range"],
+input[type="checkbox"] {
+  accent-color: rgb(160, 175, 255);
+  cursor: pointer;
 }

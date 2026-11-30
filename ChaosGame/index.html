@@ -1,36 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>chaos game</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="p5.min.js" defer></script>
+  <script src="lib/p5.min.js" defer></script>
   <script src="sketch.js" defer></script>
+  <link rel="stylesheet" href="lib/katex.min.css">
+  <script defer src="lib/katex.min.js"></script>
+  <script defer src="lib/auto-render.min.js"
+		onload="renderMathInElement(document.body, {
+		delimiters: [
+		{left: '$$', right: '$$', display: true},
+		{left: '$', right: '$', display: false}
+		]
+		});"></script> 
 </head>
 <body>
   <main class="layout">
     <article id="blog" class="prose" tabindex="0">
       <h1>chaos game</h1>
-      <p>very good, very thorough and fun to read explanation of everything going on here.</p>
+      <p>before we start discussing <a target="_blank" href="https://en.wikipedia.org/wiki/Chaos_game">the chaos game</a>, let's start with how a "normal" fractal is formed
+         <br>using <a target="_blank" href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle">sierpinski's triangle</a> as an example:</p>
+      <div class=image_parent><figure><img src="s6.png"><figcaption>example image of sierpinski's triangle step 6</figcaption></figure></div>
+      <p>the *usual* definition of generating this fractal is following these steps:</p>
+      <ol><li>first take an equilateral triangle</li>
+        <li>then take the midpoints of its sides, and remove the upside-down triangle those three points make</li>
+        <li>continue repeating the same steps for the three small triangles until you are satisfied with the result</li>
+      </ol>
+      <div class=image_parent>
+	<figure><img src="s1.png"><figcaption>sierpinski's triangle step 1</figcaption></figure>
+	<figure><img src="s2.png"><figcaption>sierpinski's triangle step 2</figcaption></figure>
+	<figure><img src="s3.png"><figcaption>sierpinski's triangle step 3</figcaption></figure>
+      </div>
+      <p>but if you paid attention to the simulation on the other side (press reset if you missed it), that wasn't how we drew that fractal 
+         <br>instead of iterating over the triangles and cutting them, we iterated over points following these steps:
+      </p>
+      <ol>
+        <li>start with a random point</li>
+        <li>choose a random vertex of the triangle</li>
+        <li>move the point halfway there</li>
+        <li>draw the point and repeat this process</li>
+      </ol>
+      <p>what i've described here is a specific case of <a target="_blank" href="https://en.wikipedia.org/wiki/Chaos_game">the chaos game</a>,
+         <br>we can choose more points, set different ratios and more interesting shapes will appear.</p>
+      <p>but why does following these steps end up drawing <a target="_blank" href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle">sierpinski's triangle</a>, let alone any shape at all?
+        <br>when we consider that we just chose random vertices and moved to them by a set ratio,
+	<br>ending up with a cool shape, despite the seemingly random process, is the biggest reason i think <a target="_blank" href="https://en.wikipedia.org/wiki/Chaos_game">the chaos game</a> is worth investigating
+      </p>
+      <p>but i think just focusing on <a target="_blank" href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle">sierpinski's triangle</a> is hiding the true nature of the chaos game
+         <br>so let's see what happens when we change the ratio instead of picking 0.5 (you can also play along using the simulation on the right!)</p>
+      <div class=image_parent>
+	<figure><img src="r10.png"><figcaption>ratio = 0.10</figcaption></figure>
+	<figure><img src="r25.png"><figcaption>ratio = 0.25</figcaption></figure>
+	<figure><img src="r40.png"><figcaption>ratio = 0.40</figcaption></figure>
+      </div>
+      <div class=image_parent>
+	<figure><img src="r60.png"><figcaption>ratio = 0.60</figcaption></figure>
+	<figure><img src="r70.png"><figcaption>ratio = 0.70</figcaption></figure>
+	<figure><img src="r80.png"><figcaption>ratio = 0.80</figcaption></figure>
+      </div>
+      <p>we can see that the "distance" between the repeating triangles is changing as we change the ratio
+         <br>so instead of thinking of moving a singular "dot" closer to the vertices by a set ratio
+         <br>we can start thinking in terms of applying this procedure to a "collection of dots", the area of a sub-triangle, and the process becomes a bit more clear
+      </p>
+      <div class=image_parent>
+	<figure><img class=sync-gif src="l.gif"><figcaption>left triangle moving halfway to the three vertices</figcaption></figure>
+	<figure><img class=sync-gif src="u.gif"><figcaption>upper triangle moving halfway to the three vertices</figcaption></figure>
+	<figure><img class=sync-gif src="r.gif"><figcaption>right triangle moving halfway to the three vertices</figcaption></figure>
+      </div>
+      <p>we can see that the triangle area transforms into a smaller triangle, as if we were drawing one of the triangles from the next step of the fractal!
+	 <br>once you see this, it's easier to understand why plotting enough points eventually fills in the whole fractal
+         <br>but i think only having three vertices is also limiting our understanding, so let's try other shapes to understand what's going on a bit better!</p>
+      <div class=image_parent>
+	<figure><img src="v4.png"><figcaption>4 vertices<br>(yes, it's just a plain square when its parts are kissing :) )</figcaption></figure>
+	<figure><img src="v6.png"><figcaption>6 vertices</figcaption></figure>
+	<figure><img src="v7.png"><figcaption>7 vertices</figcaption></figure>
+      </div>
+      <p>also if you've been playing around with the simulation, you might've realized that
+         <br>to get shapes that touch without overlapping or leaving gaps, we need a very specific ratio
+	 <br>this optimal ratio is very fittingly called <a target="_blank" href="https://en.wikipedia.org/wiki/Chaos_game#Optimal_value_of_r_for_every_regular_polygon">the kissing ratio😳</a></p>
+      <p>The optimal ratio $r$ for a regular $n$-gon is:</p>
+      <p>$$r = \frac{\sin(\pi/n + 2\pi k/n)}{\sin(\pi/n) + \sin(\pi/n + 2\pi k/n)}, \quad k = \left\lfloor \frac{n}{4} \right\rfloor$$</p>
+      <p>you can also derive this formula yourself, if you're up for a moderate geometry challenge
+         <br>(i have also provided a button that sets the simulation ratio to the optimal ratio for ease of use)</p>
+      <hr>
+      <p>now that you've reached the end, i'll give you some toys to play around with: </p>
+      <p>
+        <label><input type="checkbox" id="middle-point-cb" />add an extra vertex to the middle of the canvas</label><br>
+        <label><input type="checkbox" id="mid-points-cb" />add extra vertices on the midpoints of the base vertices</label><br>
+	<label><input type="checkbox" id="limited-jump-cb" />limit the range of what the next vertex can be:</label><br>
+        (min: <input type="number" id="min-jump" value="-3" min="-1000" max="1000"/>,
+        max: <input type="number" id="max-jump" value="3" min="-1000" max="1000"/>
+	<label><input type="checkbox" id="mirror-jump-cb" checked />jump both ways</label>)<br>
+        <label><input type="checkbox" id="high-res-cb" />high res!!</label>
+      </p>
+      <p>(usually the optimal ratio calculation breaks with these options, so you should try to find the sweet spot yourself
+         <br>it might not always be the kissing ratio...)
+      </p>
+      <p>as a fun challenge you can try to recreate these:</p>
+      <div class=image_parent><figure><img class=challenge src="ch1.png"><figcaption>a beautiful flower garden</figcaption></figure></div>
+      <div class=image_parent><figure><img class=challenge src="ch2.png"><figcaption>a spaceship ready for a fight</figcaption></figure></div>
+      <div class=image_parent><figure><img class=challenge src="ch3.png"><figcaption>a parasitic snowflake</figcaption></figure></div>
+      <div class=image_parent><figure><img class=challenge src="ch4.png"><figcaption>a biblically accurate angel</figcaption></figure></div>
+      <div class=image_parent><figure><img class=challenge src="ch5.png"><figcaption>some species of tic-tac-toe</figcaption></figure></div>
+      <div class=image_parent><figure><img class=challenge src="ch6.png"><figcaption>a doily on an old crt tv</figcaption></figure></div>
     </article>
-    <section class="interactive" aria-label="Interactive experience">
+    <section class="interactive" aria-label="interactive experience">
       <div id="sketch-holder"></div>
 
-      <div class="controls" role="group" aria-label="Experience controls">
-        <button type="button" id="reset-btn">Reset</button>
+      <div class="controls" role="group" aria-label="experience controls">
+        <button type="button" id="reset-btn">reset</button>
         <label>
-          Vertices:
+          vertices:
           <input type="number" id="vertices" value="3" min="3" max="1000" />
         </label>
         <label>
-          Ratio:
+          ratio:
           <input type="range" id="ratio" value="0.5" min="0.0" max="1.0" step="0.0001" />
 	  <output id="ratio-val" for="ratio">0.50</output>
         </label>
-        <button type="button" id="optimal-btn">Optimal</button>
+        <button type="button" id="optimal-btn">optimal</button>
       </div>
     </section>
   </main>
+  <script>
+    const sync_gifs = [...document.querySelectorAll('.sync-gif')];
+
+    Promise.all(
+	    sync_gifs.map(img => img.complete ? Promise.resolve() : new Promise(res => img.onload = res))
+    ).then(() => {
+	    const stamp = Date.now();
+	    sync_gifs.forEach(img => {
+		    const baseSrc = img.src.split('?')[0];
+		    img.src = `${baseSrc}?t=${stamp}`;
+	    });
+    });
+  </script>
 </body>
 </html>
