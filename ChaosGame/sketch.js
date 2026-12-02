@@ -96,10 +96,10 @@ function reset() {
   if(!(vertex_cnt > 0)) vertex_cnt = 3;
   let current_vertex = {x: 0, y: -0.4};
   let degree_change = 2*PI/vertex_cnt;
-  if(vertex_cnt%2 == 0) current_vertex = rotate_point(current_vertex, degree_change/2);
+  if(vertex_cnt%2 == 0) current_vertex = rotatePoint(current_vertex, degree_change/2);
   for(let i = 0;i < vertex_cnt;i++) {
     vertices.push(current_vertex);
-    current_vertex = rotate_point(current_vertex, degree_change);
+    current_vertex = rotatePoint(current_vertex, degree_change);
     if(enable_mid_points)
       vertices.push({x: (current_vertex.x+vertices.at(-1).x)/2, y: (current_vertex.y+vertices.at(-1).y)/2});
   }
@@ -111,8 +111,6 @@ function reset() {
   ratio = ratio_e.value;
   
   windowResized(false);
-
-  if(is_high_res) initBuffer();
 }
 
 function windowResized(is_natural) {
@@ -122,6 +120,7 @@ function windowResized(is_natural) {
   if (is_natural && newW === width && newH === height) return;
 
   resizeCanvas(newW, newH);
+  if(is_high_res) initBuffer();
   background(20, 20, 40);
 }
 
@@ -163,7 +162,7 @@ function draw() {
   if(curr_high_res)drawingContext.putImageData(img_data, 0, 0);
 }
 
-function rotate_point(point, degree) {
+function rotatePoint(point, degree) {
   return {x: point.x*cos(degree)-point.y*sin(degree), y: point.x*sin(degree)+point.y*cos(degree)};
 }
 
