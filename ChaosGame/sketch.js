@@ -84,7 +84,7 @@ function initBuffer() {
   let d = pixelDensity();
   img_data = drawingContext.createImageData(width * d, height * d);
   buf32 = new Uint32Array(img_data.data.buffer);
-  buf32.fill(0x00000000);
+  buf32.fill(0xFF281414);
 }
 
 let reset_frame = true;
