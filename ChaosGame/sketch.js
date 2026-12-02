@@ -46,8 +46,8 @@ let calculate_steps = () => {
   if(hyper_speed_e.checked)steps *= 10;
 }
 (high_res_e.onchange = (el) => { 
-  calculate_steps()
   is_high_res = high_res_e.checked;
+  calculate_steps()
   if(el)reset(); 
 })();
 (hyper_speed_e.onchange = (el) => { 
