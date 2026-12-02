@@ -70,9 +70,9 @@
          <br>we can start thinking in terms of applying this procedure to a "collection of dots", the area of a sub-triangle, and the process becomes a bit more clear
       </p>
       <div class=image_parent>
-	<figure><img class=sync-gif src="left.gif"><figcaption>left triangle moving halfway to the three vertices</figcaption></figure>
-	<figure><img class=sync-gif src="up.gif"><figcaption>upper triangle moving halfway to the three vertices</figcaption></figure>
-	<figure><img class=sync-gif src="right.gif"><figcaption>right triangle moving halfway to the three vertices</figcaption></figure>
+	<figure><img src="left.gif"><figcaption>left triangle moving halfway to the three vertices</figcaption></figure>
+	<figure><img src="up.gif"><figcaption>upper triangle moving halfway to the three vertices</figcaption></figure>
+	<figure><img src="right.gif"><figcaption>right triangle moving halfway to the three vertices</figcaption></figure>
       </div>
       <p>we can see that the triangle area transforms into a smaller triangle, as if we were drawing one of the triangles from the next step of the fractal!
 	 <br>once you see this, it's easier to understand why plotting enough points eventually fills in the whole fractal
@@ -129,18 +129,5 @@
       </div>
     </section>
   </main>
-  <script>
-    const sync_gifs = [...document.querySelectorAll('.sync-gif')];
-
-    Promise.all(
-	    sync_gifs.map(img => img.complete ? Promise.resolve() : new Promise(res => img.onload = res))
-    ).then(() => {
-	    const stamp = Date.now();
-	    sync_gifs.forEach(img => {
-		    const baseSrc = img.src.split('?')[0];
-		    img.src = `${baseSrc}?t=${stamp}`;
-	    });
-    });
-  </script>
 </body>
 </html>
