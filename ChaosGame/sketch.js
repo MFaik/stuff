@@ -26,23 +26,23 @@ vertices_e.oninput = () => {
   if(vertices_e.value > 0)reset();
 }
 const middle_point_e = document.getElementById('middle-point-cb');
-middle_point_e.onchange = () => { enable_middle_point = middle_point_e.checked; reset(); };
+(middle_point_e.onchange = (el) => { enable_middle_point = middle_point_e.checked; if(el)reset(); })();
 const mid_points_e = document.getElementById('mid-points-cb');
-mid_points_e.onchange = () => { enable_mid_points = mid_points_e.checked; reset(); };
+(mid_points_e.onchange = (el) => { enable_mid_points = mid_points_e.checked; if(el)reset(); })();
 const limited_jump_e = document.getElementById('limited-jump-cb');
-limited_jump_e.onchange = () => { enable_limited_jump = limited_jump_e.checked; reset(); };
+(limited_jump_e.onchange = (el) => { enable_limited_jump = limited_jump_e.checked; if(el)reset(); })();
 const min_jump_e = document.getElementById('min-jump');
-min_jump_e.oninput = () => { min_jump = Number(min_jump_e.value); if(enable_limited_jump) reset(); };
+(min_jump_e.oninput = (el) => { min_jump = Number(min_jump_e.value); if(enable_limited_jump&&el) reset(); })();
 const max_jump_e = document.getElementById('max-jump');
-max_jump_e.oninput = () => { max_jump = Number(max_jump_e.value); if(enable_limited_jump) reset(); };
+(max_jump_e.oninput = (el) => { max_jump = Number(max_jump_e.value); if(enable_limited_jump&&el) reset(); })();
 const mirror_jump_e = document.getElementById('mirror-jump-cb');
-mirror_jump_e.onchange = () => { enable_mirror_jump = mirror_jump_e.checked; reset(); };
+(mirror_jump_e.onchange = (el) => { enable_mirror_jump = mirror_jump_e.checked; if(el)reset(); })();
 const high_res_e = document.getElementById('high-res-cb');
-high_res_e.onchange = () => {
+(high_res_e.onchange = (el) => {
   circle_radius = high_res_e.checked ? 0.5 : 2;
   steps = high_res_e.checked ? 4000 : 100;
-  reset();
-};
+  if(el)reset();
+})();
 document.getElementById('optimal-btn').onclick = function() {
   if(enable_mid_points || enable_middle_point || enable_limited_jump) {
     this.textContent = ":)";
