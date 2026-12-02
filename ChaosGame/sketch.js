@@ -4,7 +4,7 @@ let vertices = [];
 let current_point = {x: 0, y: 0};
 let last_vertex = -1;
 let ratio = 0.5;
-let circle_radius = 2;
+let is_high_res = false;
 let steps = 100;
 let enable_limited_jump = false;
 let enable_mirror_jump = true;
@@ -37,11 +37,22 @@ const max_jump_e = document.getElementById('max-jump');
 (max_jump_e.oninput = (el) => { max_jump = Number(max_jump_e.value); if(enable_limited_jump&&el) reset(); })();
 const mirror_jump_e = document.getElementById('mirror-jump-cb');
 (mirror_jump_e.onchange = (el) => { enable_mirror_jump = mirror_jump_e.checked; if(el)reset(); })();
+
 const high_res_e = document.getElementById('high-res-cb');
-(high_res_e.onchange = (el) => {
-  circle_radius = high_res_e.checked ? 0.5 : 2;
-  steps = high_res_e.checked ? 4000 : 100;
-  if(el)reset();
+const hyper_speed_e = document.getElementById('hyper-speed-cb');
+let calculate_steps = () => {
+  steps = 100;
+  if(is_high_res)steps *= 40;
+  if(hyper_speed_e.checked)steps *= 10;
+}
+(high_res_e.onchange = (el) => { 
+  calculate_steps()
+  is_high_res = high_res_e.checked;
+  if(el)reset(); 
+})();
+(hyper_speed_e.onchange = (el) => { 
+  calculate_steps()
+  if(el)reset(); 
 })();
 document.getElementById('optimal-btn').onclick = function() {
   if(enable_mid_points || enable_middle_point || enable_limited_jump) {
@@ -65,6 +76,15 @@ function setup() {
   background(20, 20, 40);
   requestAnimationFrame(reset);
   fill(255);noStroke();
+}
+
+let img_data;
+let buf32;
+function initBuffer() {
+  let d = pixelDensity();
+  img_data = drawingContext.createImageData(width * d, height * d);
+  buf32 = new Uint32Array(img_data.data.buffer);
+  buf32.fill(0x00000000);
 }
 
 let reset_frame = true;
@@ -91,6 +111,8 @@ function reset() {
   ratio = ratio_e.value;
   
   windowResized(false);
+
+  if(is_high_res) initBuffer();
 }
 
 function windowResized(is_natural) {
@@ -104,6 +126,9 @@ function windowResized(is_natural) {
 }
 
 function draw() {
+  let curr_high_res = false;
+  let d = pixelDensity();
+  if(is_high_res){curr_high_res = true;}
   for(let i = 0;i < steps;i++) {
     let jump = floor(random(min_jump, max_jump+1))
     if(enable_mirror_jump)jump *= (floor(random(0,2))*2-1);
@@ -115,13 +140,27 @@ function draw() {
     current_point.x = current_point.x*(1-ratio)+vertices[vi].x*ratio;
     current_point.y = current_point.y*(1-ratio)+vertices[vi].y*ratio;
     if(reset_frame)continue;
-    if(width > height) {
-      circle((current_point.x+0.5)*height+(width-height)/2, (current_point.y+0.5)*height,                 circle_radius);
+    if(curr_high_res) {
+      let x = current_point.x+0.5, y = current_point.y+0.5;
+      if(width > height) {
+	x = x*height+(width-height)/2;
+	y *= height;
+      } else {
+	x *= width
+	y = y*width+(height-width)/2;
+      }
+      let index = (Math.floor(x*d) + Math.floor(y*d)*width*d);
+      buf32[index] = 0xFFFFFFFF;
     } else {
-      circle((current_point.x+0.5)*width,                   (current_point.y+0.5)*width+(height-width)/2, circle_radius);
+      if(width > height) {
+        circle((current_point.x+0.5)*height+(width-height)/2, (current_point.y+0.5)*height,                 2);
+      } else {
+        circle((current_point.x+0.5)*width,                   (current_point.y+0.5)*width+(height-width)/2, 2);
+      }
     }
   }
   reset_frame = false;
+  if(curr_high_res)drawingContext.putImageData(img_data, 0, 0);
 }
 
 function rotate_point(point, degree) {
